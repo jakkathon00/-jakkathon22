@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Mali', cursive, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffe0ee, #ffd1e8 40%, #e9d5ff);
+}
+
+/* การ์ดหลัก */
+.card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 520px;
+  padding: 40px 28px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  border: 4px dashed #ff8fc0;
+  border-radius: 36px;
+  box-shadow: 0 20px 50px rgba(255, 105, 180, 0.3);
+  animation: pop 0.8s ease both;
+}
+
+.emoji {
+  display: inline-block;
+  font-size: 64px;
+  animation: bounce 2s infinite;
+}
+
+h1 {
+  margin: 12px 0 6px;
+  font-size: 2rem;
+  line-height: 1.4;
+  color: #ff4d9d;
+  text-shadow: 3px 3px 0 #ffd6ea;
+}
+h1 span { color: #a855f7; }
+
+.sub {
+  margin-bottom: 22px;
+  font-size: 1.05rem;
+  color: #c2548f;
+}
+
+/* ข้อความให้กำลังใจ */
+.notes { list-style: none; display: grid; gap: 10px; }
+.notes li {
+  padding: 12px 16px;
+  font-weight: 600;
+  color: #9333ea;
+  background: #fdf2ff;
+  border-radius: 20px;
+  transition: transform 0.2s, background 0.2s;
+}
+.notes li:hover {
+  transform: scale(1.05) rotate(-1deg);
+  background: #fbe3ff;
+}
+
+footer { margin-top: 22px; color: #e0559a; font-size: 0.95rem; }
+
+/* หัวใจลอย */
+.hearts span {
+  position: fixed;
+  bottom: -50px;
+  z-index: 1;
+  opacity: 0.8;
+  pointer-events: none;
+  animation: floatUp 9s linear infinite;
+}
+.hearts span:nth-child(1)  { left: 5%;  font-size: 26px; animation-delay: 0s; }
+.hearts span:nth-child(2)  { left: 14%; font-size: 34px; animation-delay: 1.5s; animation-duration: 11s; }
+.hearts span:nth-child(3)  { left: 23%; font-size: 22px; animation-delay: 3s; }
+.hearts span:nth-child(4)  { left: 32%; font-size: 30px; animation-delay: 0.8s; animation-duration: 10s; }
+.hearts span:nth-child(5)  { left: 41%; font-size: 24px; animation-delay: 4s; }
+.hearts span:nth-child(6)  { left: 50%; font-size: 36px; animation-delay: 2s; animation-duration: 12s; }
+.hearts span:nth-child(7)  { left: 59%; font-size: 28px; animation-delay: 5s; }
+.hearts span:nth-child(8)  { left: 68%; font-size: 32px; animation-delay: 1s; animation-duration: 10s; }
+.hearts span:nth-child(9)  { left: 77%; font-size: 24px; animation-delay: 3.5s; }
+.hearts span:nth-child(10) { left: 85%; font-size: 30px; animation-delay: 6s; animation-duration: 11s; }
+.hearts span:nth-child(11) { left: 92%; font-size: 26px; animation-delay: 2.5s; }
+.hearts span:nth-child(12) { left: 97%; font-size: 34px; animation-delay: 4.5s; }
+
+/* แอนิเมชัน */
+@keyframes floatUp {
+  to { transform: translateY(-115vh) rotate(25deg); opacity: 0; }
+}
+@keyframes bounce {
+  50% { transform: translateY(-12px); }
+}
+@keyframes pop {
+  from { transform: scale(0.7); opacity: 0; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.6rem; }
+}
+
+/* ===== ปุ่มรัก / ไม่รัก ===== */
+.hidden { display: none; }
+
+.buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  min-height: 90px;
+  flex-wrap: wrap;
+}
+
+button {
+  font-family: inherit;
+  font-weight: 700;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.25s;
+}
+
+.btn-yes {
+  padding: 16px 40px;
+  font-size: 1.3rem;
+  color: #fff;
+  background: linear-gradient(135deg, #ff7eb6, #ff4d9d);
+  box-shadow: 0 8px 18px rgba(255, 77, 157, 0.45);
+  animation: beat 1.2s infinite;
+}
+.btn-yes:hover { filter: brightness(1.08); }
+
+.btn-no {
+  padding: 10px 22px;
+  font-size: 0.95rem;
+  color: #a855f7;
+  background: #f3e8ff;
+}
+
+.hint { margin-top: 8px; color: #c2548f; font-size: 0.95rem; }
+
+h2 {
+  margin-bottom: 16px;
+  font-size: 1.5rem;
+  color: #ff4d9d;
+  animation: pop 0.6s ease both;
+}
+
+/* คำหวานโผล่ทีละบรรทัด */
+#sweet li {
+  opacity: 0;
+  animation: slideIn 0.6s ease forwards;
+}
+
+/* หัวใจระเบิด */
+.burst {
+  position: fixed;
+  bottom: -50px;
+  z-index: 3;
+  pointer-events: none;
+  animation: floatUp 5s ease-out forwards;
+}
+
+@keyframes beat { 50% { transform: scale(1.1); } }
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(15px) scale(0.9); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ถ้าคำหวานเยอะ ให้เลื่อนดูได้ในการ์ด */
+.card { max-height: 94vh; overflow-y: auto; }
+body { overflow-x: hidden; }
+
+/* ซ่อนเครื่องเล่นเพลง: ต้องมีขนาดอย่างน้อย 200x200 และอยู่ในจอ
+   (ไม่ใช้ display:none) ไม่งั้น YouTube จะไม่เล่น */
+#player-wrap {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 220px;
+  height: 220px;
+  opacity: 0.01;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ===== คำหวานวิ่งเต็มหน้าจอ ===== */
+h2 { font-size: 2rem; margin-bottom: 8px; }
+
+.flyword {
+  position: fixed;
+  left: 0;
+  z-index: 3;
+  padding: 8px 18px;
+  white-space: nowrap;
+  font-weight: 700;
+  color: #ff4d9d;
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid #ffb3d6;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(255, 105, 180, 0.3);
+  pointer-events: none;
+  will-change: transform;
+}
+.flyword.to-left  { animation: runLeft  linear forwards; }
+.flyword.to-right { animation: runRight linear forwards; }
+
+@keyframes runLeft {
+  from { transform: translateX(100vw); }
+  to   { transform: translateX(-110%); }
+}
+@keyframes runRight {
+  from { transform: translateX(-110%); }
+  to   { transform: translateX(100vw); }
+}

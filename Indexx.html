@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เธอรักเค้ามั้ย</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="hearts">
+    <span>💗</span><span>🌸</span><span>💖</span><span>🎀</span>
+    <span>✨</span><span>💕</span><span>🐰</span><span>🍓</span>
+    <span>💗</span><span>🌸</span><span>💖</span><span>🎀</span>
+  </div>
+
+  <main class="card">
+    <div class="emoji">🐰💗</div>
+    <h1><span>เธอรักเค้ามั้ย</span> 🥺</h1>
+    <p class="sub">เธอไม่ดีหรอก... แต่เรารักเธอ 💗</p>
+
+    <!-- ส่วนคำถาม -->
+    <div id="ask">
+      <div class="buttons">
+        <button id="yes" class="btn-yes">รัก 💗</button>
+        <button id="no" class="btn-no">ไม่รัก 💔</button>
+      </div>
+      <p class="hint">กดเลือกเลยนะ~ 🥹</p>
+    </div>
+
+    <!-- คำหวาน (ซ่อนไว้ก่อน) -->
+    <div id="answer" class="hidden">
+      <h2>เค้าก็รักเธอน้าา 💞</h2>
+      <footer>จากคนที่รักเธอที่สุดในโลก 💌</footer>
+    </div>
+  </main>
+
+  <!-- เพลงประกอบ (ซ่อนไว้ ไม่มีปุ่มควบคุม) -->
+  <div id="player-wrap"><div id="player"></div></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="script.js"></script>
+</body>
+</html>
